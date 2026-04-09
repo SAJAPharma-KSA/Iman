@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>WanderU — مخطط السفر الذكي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#003580;--blue2:#0071c2;--blue3:#1a8ad4;--gold:#f5a623;--gold2:#ffc107;
+  --text:#1a1a2e;--muted:#6b7280;--line:#e5e7eb;--bg:#f3f4f6;
+  --surface:#fff;--surface2:#f8fafc;--green:#00897b;--red:#e53935;
+  --shadow:0 2px 12px rgba(0,0,0,.08);--shadow-lg:0 8px 40px rgba(0,53,128,.14);
+  --r:12px;--r2:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Cairo','Inter',sans-serif;min-height:100vh;}
+
+/* ══ NAVBAR ══ */
+.navbar{
+  background:#fff;
+  border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:200;
+  box-shadow:0 2px 8px rgba(0,0,0,.07);
+}
+.navbar-inner{
+  max-width:1320px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px;height:74px;gap:20px;
+}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.brand-logo{
+  width:58px;height:58px;border-radius:50%;
+  background:#ffffff;border:2px solid #e5e7eb;
+  overflow:hidden;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 12px rgba(0,53,128,.15);
+  padding:2px;
+}
+.brand-logo img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+.brand-text{display:flex;flex-direction:column;line-height:1;}
+.brand-name{font-size:1.65rem;font-weight:900;color:#111827;letter-spacing:-.5px;}
+.brand-name span{color:#b8860b;font-size:2.1rem;vertical-align:middle;line-height:.9;}
+.brand-sub{font-size:.72rem;color:var(--muted);font-weight:600;letter-spacing:.3px;margin-top:2px;}
+.nav-right{display:flex;align-items:center;gap:16px;}
+.nav-links{display:flex;gap:4px;}
+.nav-link{
+  padding:8px 14px;border-radius:8px;font-size:.88rem;font-weight:700;
+  color:var(--muted);cursor:pointer;border:none;background:none;
+  transition:all .2s;text-decoration:none;
+}
+.nav-link:hover,.nav-link.active{color:var(--blue2);background:#eff6ff;}
+.lang-toggle{display:flex;align-items:center;gap:4px;background:#f3f4f6;border-radius:8px;padding:4px;}
+.flag-btn{
+  width:44px;height:34px;border-radius:6px;border:none;background:transparent;
+  cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;
+  gap:4px;transition:all .2s;color:var(--muted);font-weight:700;font-size:.78rem;
+}
+.flag-btn.active{background:#fff;color:var(--blue);box-shadow:0 1px 4px rgba(0,0,0,.1);}
+
+/* ══ HERO ══ */
+.hero{
+  background:linear-gradient(150deg,#001f4d 0%,#003580 45%,#0057a8 75%,#1565c0 100%);
+  padding:56px 24px 80px;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 10% 0%,rgba(255,255,255,.06),transparent),
+    radial-gradient(ellipse 40% 60% at 90% 100%,rgba(0,113,194,.4),transparent),
+    url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='40' cy='40' r='1' fill='rgba(255,255,255,0.04)'/%3E%3C/svg%3E");
+  pointer-events:none;
+}
+.hero-inner{max-width:900px;margin:0 auto;text-align:center;position:relative;z-index:1;}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);
+  color:rgba(255,255,255,.9);padding:6px 16px;border-radius:999px;
+  font-size:.82rem;font-weight:700;margin-bottom:20px;letter-spacing:.3px;
+}
+.hero h1{
+  font-size:clamp(2.2rem,5vw,3.6rem);font-weight:900;color:#fff;
+  line-height:1.1;margin-bottom:14px;letter-spacing:-.5px;
+}
+.hero h1 em{color:var(--gold2);font-style:normal;}
+.hero-sub{color:rgba(255,255,255,.75);font-size:1.05rem;line-height:1.8;margin-bottom:40px;}
+
+/* ══ SEARCH CARD ══ */
+.search-card{
+  background:#fff;border-radius:20px;
+  box-shadow:0 20px 60px rgba(0,0,0,.25);
+  overflow:hidden;
+}
+/* style-tabs removed */
+.search-body{padding:24px;}
+.search-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr 1fr auto;
+  gap:0;border-radius:12px;border:1.5px solid var(--line);overflow:hidden;
+}
+.search-field{
+  display:flex;flex-direction:column;padding:12px 16px;
+  border-left:1.5px solid var(--line);cursor:pointer;
+  transition:background .15s;background:#fff;position:relative;
+}
+.search-field:first-child{border-left:none;}
+html[dir="ltr"] .search-field{border-left:none;border-right:1.5px solid var(--line);}
+html[dir="ltr"] .search-field:first-child{border-right:none;}
+.search-field:hover{background:#f0f7ff;}
+.search-field:focus-within{background:#eff6ff;z-index:2;box-shadow:inset 0 0 0 2px var(--blue2);}
+.sf-label{font-size:.72rem;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;}
+.sf-select,.sf-input{
+  border:none;background:none;outline:none;
+  font:inherit;font-size:.95rem;font-weight:700;color:var(--text);
+  appearance:none;-webkit-appearance:none;cursor:pointer;width:100%;
+}
+.sf-select option{font-weight:600;}
+.search-btn{
+  background:linear-gradient(135deg,var(--blue),var(--blue2));
+  color:#fff;border:none;padding:0 28px;cursor:pointer;
+  font:inherit;font-size:1rem;font-weight:800;
+  display:flex;align-items:center;gap:10px;
+  transition:all .2s;white-space:nowrap;min-width:130px;
+  justify-content:center;
+}
+.search-btn:hover{background:linear-gradient(135deg,#002a6e,var(--blue2));transform:none;}
+.search-btn svg{width:20px;height:20px;flex-shrink:0;}
+.search-row2{
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:16px;
+}
+.search-field2{
+  display:flex;flex-direction:column;gap:4px;
+  border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;
+  background:#fff;
+}
+.search-field2:focus-within{border-color:var(--blue2);box-shadow:0 0 0 3px rgba(0,113,194,.1);}
+.sf2-label{font-size:.72rem;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:.4px;}
+.sf2-select{border:none;background:none;outline:none;font:inherit;font-size:.88rem;font-weight:700;color:var(--text);appearance:none;-webkit-appearance:none;cursor:pointer;}
+.style-desc{
+  margin-top:14px;padding:12px 16px;border-radius:10px;
+  background:linear-gradient(135deg,#eff6ff,#f0f9ff);
+  border:1px solid #bfdbfe;font-size:.86rem;color:var(--blue);font-weight:600;
+  display:flex;align-items:center;gap:10px;
+}
+.style-desc-icon{font-size:1.2rem;flex-shrink:0;}
+
+/* ══ TRUST BADGES ══ */
+.trust-row{
+  display:flex;justify-content:center;gap:32px;flex-wrap:wrap;
+  margin-top:28px;
+}
+.trust-item{
+  display:flex;align-items:center;gap:8px;
+  color:rgba(255,255,255,.8);font-size:.84rem;font-weight:700;
+}
+.trust-item svg{width:18px;height:18px;fill:var(--gold2);}
+
+/* ══ MAIN CONTENT ══ */
+.main{max-width:1320px;margin:0 auto;padding:32px 24px 80px;}
+.results-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:24px;flex-wrap:wrap;gap:12px;
+}
+.results-title{font-size:1.4rem;font-weight:900;color:var(--blue);}
+.results-meta{font-size:.88rem;color:var(--muted);margin-top:3px;}
+.print-btn{
+  display:flex;align-items:center;gap:8px;padding:10px 18px;
+  border:1.5px solid var(--line);border-radius:10px;background:#fff;
+  font:inherit;font-size:.88rem;font-weight:700;color:var(--muted);
+  cursor:pointer;transition:all .2s;
+}
+.print-btn:hover{border-color:var(--blue2);color:var(--blue2);}
+
+/* ══ CARDS GRID ══ */
+.cards-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px;}
+.cards-row.five{grid-template-columns:repeat(5,1fr);}
+.cards-row.three{grid-template-columns:repeat(3,1fr);}
+.stat-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--r2);
+  padding:20px;transition:transform .2s,box-shadow .2s;
+}
+.stat-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);}
+.sc-icon{font-size:1.6rem;margin-bottom:10px;}
+.sc-label{font-size:.75rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px;}
+.sc-value{font-size:1.5rem;font-weight:900;color:var(--blue);line-height:1;}
+.sc-note{font-size:.82rem;color:var(--muted);margin-top:8px;line-height:1.7;}
+.sc-bar{height:5px;border-radius:999px;background:#e5e7eb;overflow:hidden;margin-top:10px;}
+.sc-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--blue),var(--blue2));}
+
+/* ══ SECTION ══ */
+.section{background:#fff;border:1px solid var(--line);border-radius:var(--r2);margin-bottom:20px;overflow:hidden;}
+.section-top{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 24px;border-bottom:1px solid var(--line);
+  background:linear-gradient(135deg,#fafcff,#fff);
+}
+.section-title-text{font-size:1.1rem;font-weight:900;color:var(--blue);}
+.section-sub{font-size:.83rem;color:var(--muted);margin-top:3px;}
+.section-badge{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 12px;
+  background:#eff6ff;color:var(--blue2);border-radius:999px;
+  font-size:.75rem;font-weight:800;white-space:nowrap;
+}
+.section-body{padding:22px 24px;}
+
+/* ══ ITINERARY ══ */
+.day-cards{display:grid;gap:14px;}
+.day-card{border:1px solid var(--line);border-radius:16px;overflow:hidden;}
+.day-head{
+  background:linear-gradient(135deg,#003580,#0057a8);color:#fff;
+  padding:12px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;
+}
+.day-num{font-size:1rem;font-weight:900;}
+.day-badges{display:flex;gap:8px;flex-wrap:wrap;}
+.day-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);
+  color:rgba(255,255,255,.9);padding:4px 10px;border-radius:999px;font-size:.75rem;font-weight:700;
+}
+.day-slots{display:grid;grid-template-columns:repeat(4,1fr);gap:0;}
+.slot{padding:16px;border-left:1px solid var(--line);}
+.slot:first-child{border-left:none;}
+html[dir="ltr"] .slot{border-left:none;border-right:1px solid var(--line);}
+html[dir="ltr"] .slot:first-child{border-right:none;}
+.slot-head{display:flex;align-items:center;gap:6px;margin-bottom:10px;}
+.slot-icon{font-size:1rem;}
+.slot-label{font-size:.8rem;font-weight:800;color:var(--blue);}
+.slot ul{padding-inline-start:14px;color:var(--muted);font-size:.84rem;line-height:2;}
+
+/* ══ FOOD ══ */
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;}
+.f-btn{
+  padding:7px 14px;border-radius:999px;border:1.5px solid var(--line);
+  background:#fff;color:var(--muted);font:inherit;font-size:.84rem;font-weight:700;
+  cursor:pointer;transition:all .2s;
+}
+.f-btn.active,.f-btn:hover{background:var(--blue);color:#fff;border-color:var(--blue);}
+.food-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-height:900px;overflow:auto;}
+.food-card{
+  border:1px solid var(--line);border-radius:14px;padding:16px;
+  background:#fff;transition:all .2s;
+}
+.food-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px);}
+.food-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:8px;}
+.food-name{font-size:.95rem;font-weight:800;color:var(--blue);}
+.rating{display:flex;align-items:center;gap:4px;font-size:.8rem;font-weight:800;color:#f59e0b;}
+.food-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;}
+.tag{
+  padding:3px 8px;border-radius:999px;font-size:.72rem;font-weight:800;
+  background:#f3f4f6;color:var(--muted);
+}
+.food-desc{font-size:.84rem;color:var(--muted);line-height:1.7;margin-bottom:10px;}
+.map-btn{
+  display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:800;
+  color:var(--blue2);text-decoration:none;padding:6px 10px;
+  border-radius:8px;background:#eff6ff;border:1px solid #bfdbfe;transition:all .2s;
+}
+.map-btn:hover{background:var(--blue2);color:#fff;}
+
+/* ══ TOURIST ══ */
+.tourist-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.t-card{
+  border:1px solid var(--line);border-radius:14px;padding:18px;
+  background:#fff;transition:all .2s;
+}
+.t-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px);}
+.t-type{font-size:.72rem;font-weight:800;color:var(--blue2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;}
+.t-name{font-size:1rem;font-weight:800;color:var(--blue);margin-bottom:6px;}
+.t-desc{font-size:.83rem;color:var(--muted);line-height:1.65;}
+
+/* ══ TIPS ══ */
+.tips-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+.tip-card{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff;}
+.tip-head{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.tip-icon{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--blue2));display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.tip-title{font-size:.95rem;font-weight:800;color:var(--blue);}
+.tip-card ul{padding-inline-start:16px;color:var(--muted);font-size:.86rem;line-height:2;}
+
+/* ══ STYLE HIGHLIGHTS ══ */
+.style-highlights{
+  display:flex;gap:10px;flex-wrap:wrap;padding:16px 24px;
+  background:linear-gradient(135deg,#fffbeb,#fef3c7);
+  border-top:1px solid #fde68a;
+}
+.sh-item{
+  display:flex;align-items:center;gap:8px;
+  background:#fff;border:1px solid #fde68a;border-radius:999px;
+  padding:7px 14px;font-size:.83rem;font-weight:700;color:#92400e;
+}
+
+/* ══ FOOTER ══ */
+.footer{background:var(--blue);color:rgba(255,255,255,.7);padding:32px 24px;text-align:center;}
+.footer-brand{font-size:1.4rem;font-weight:900;color:#e5e7eb;margin-bottom:8px;}
+.footer-brand span{color:#ffd700;font-size:1.8rem;vertical-align:middle;line-height:.9;}
+.footer-sub{font-size:.84rem;}
+
+/* ══ RESPONSIVE ══ */
+@media(max-width:1100px){
+  .cards-row{grid-template-columns:repeat(2,1fr);}
+  .cards-row.five{grid-template-columns:repeat(3,1fr);}
+  .tourist-grid{grid-template-columns:repeat(2,1fr);}
+  .day-slots{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:900px){
+  .search-grid{grid-template-columns:1fr 1fr;border-radius:12px;}
+  .search-field{border-left:none;border-bottom:1.5px solid var(--line);}
+  .search-btn{border-radius:0 0 12px 12px;padding:14px;grid-column:1/-1;}
+  .search-row2{grid-template-columns:1fr;}
+  .tips-grid{grid-template-columns:1fr;}
+  .food-grid{grid-template-columns:1fr;}
+}
+@media(max-width:640px){
+  .hero{padding:36px 16px 60px;}
+  .hero h1{font-size:2rem;}
+  .cards-row,.tourist-grid,.day-slots{grid-template-columns:1fr;}
+
+  .main{padding:20px 14px 60px;}
+  .nav-links{display:none;}
+  .search-grid{grid-template-columns:1fr;}
+}
+@media print{
+  .navbar,.hero,.search-card,.print-btn,.filter-bar{display:none!important;}
+  .section,.stat-card{box-shadow:none!important;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAVBAR ══ -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a class="brand" href="#">
+      <div class="brand-logo">
+        <img src="data:image/jpeg;base64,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" alt="WanderU Logo"/>
+      </div>
+      <div class="brand-text">
+        <div class="brand-name">Wander<span>U</span></div>
+        <div class="brand-sub" id="brandSub">مخطط السفر الذكي</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a class="nav-link active" id="nl1" href="#">🏠 <span id="nlHome">الرئيسية</span></a>
+      <a class="nav-link" id="nl2" href="#">🌍 <span id="nlExplore">استكشف</span></a>
+      <a class="nav-link" id="nl3" href="#">💡 <span id="nlTips">نصائح</span></a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-toggle">
+        <button class="flag-btn active" id="btnAr" onclick="setLanguage('ar')">🇸🇦 AR</button>
+        <button class="flag-btn" id="btnEn" onclick="setLanguage('en')">🇬🇧 EN</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ HERO + SEARCH ══ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">✈️ <span id="heroEyebrow">مخطط رحلتك الذكي — ابدأ الآن مجاناً</span></div>
+    <h1 id="heroH1">خطط رحلتك القادمة مع <em>WanderU</em></h1>
+    <p class="hero-sub" id="heroSub">خطط يومية مفصّلة · توزيع الميزانية · أفضل المطاعم والمعالم · توقعات الطقس</p>
+
+    <!-- SEARCH CARD -->
+    <div class="search-card">
+
+
+      <div class="search-body">
+        <!-- ROW 1: Main search -->
+        <div class="search-grid">
+          <div class="search-field" onclick="this.querySelector('select,input').focus()">
+            <span class="sf-label" id="sfDepCountry">🛫 دولة المغادرة</span>
+            <select class="sf-select" id="departureCountry" onchange="updateDepartureCities()"></select>
+          </div>
+          <div class="search-field" onclick="this.querySelector('select,input').focus()">
+            <span class="sf-label" id="sfDepCity">📍 مدينة المغادرة</span>
+            <select class="sf-select" id="departureCity"></select>
+          </div>
+          <div class="search-field" onclick="this.querySelector('select,input').focus()">
+            <span class="sf-label" id="sfDesCountry">🌍 دولة الوجهة</span>
+            <select class="sf-select" id="destinationCountry" onchange="updateDestinationCities()"></select>
+          </div>
+          <div class="search-field" onclick="this.querySelector('select,input').focus()">
+            <span class="sf-label" id="sfDesCity">🏙️ مدينة الوجهة</span>
+            <select class="sf-select" id="destinationCity"></select>
+          </div>
+          <button class="search-btn" onclick="generatePlan()" id="searchBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+            </svg>
+            <span id="searchBtnText">ابحث</span>
+          </button>
+        </div>
+
+        <!-- ROW 2: Details -->
+        <div class="search-row2">
+          <div class="search-field2">
+            <span class="sf2-label" id="sfDate">📅 الشهر والتاريخ</span>
+            <input class="sf2-select" type="month" id="travelDate"/>
+          </div>
+          <div class="search-field2">
+            <span class="sf2-label" id="sfDays">🗓️ عدد الأيام</span>
+            <select class="sf2-select" id="duration">
+              <option value="3">3 أيام</option>
+              <option value="5">5 أيام</option>
+              <option value="7" selected>7 أيام</option>
+              <option value="10">10 أيام</option>
+              <option value="14">14 يوم</option>
+            </select>
+          </div>
+          <div class="search-field2">
+            <span class="sf2-label" id="sfBudget">💰 الميزانية</span>
+            <select class="sf2-select" id="budgetSelect" onchange="updateBudgetFromSelect()">
+              <option value="3000">3,000</option>
+              <option value="5000">5,000</option>
+              <option value="8000" selected>8,000</option>
+              <option value="12000">12,000</option>
+              <option value="20000">20,000</option>
+              <option value="35000">35,000</option>
+              <option value="50000">50,000+</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="search-row2" style="margin-top:12px;">
+          <div class="search-field2">
+            <span class="sf2-label" id="sfCurrency">💱 العملة</span>
+            <select class="sf2-select" id="currency" onchange="generatePlan()">
+              <option value="SAR">SAR — ريال سعودي</option>
+              <option value="USD">USD — دولار أمريكي</option>
+              <option value="EUR" selected>EUR — يورو</option>
+              <option value="AED">AED — درهم إماراتي</option>
+              <option value="GBP">GBP — جنيه إسترليني</option>
+            </select>
+          </div>
+          <div class="search-field2" style="gap:6px;">
+            <span class="sf2-label" id="sfTravelers">👥 المسافرون</span>
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span style="font-size:.8rem;font-weight:700;color:var(--muted)" id="lblAdults">بالغون</span>
+                <div class="counter-ctrl">
+                  <button class="cnt-btn" onclick="changeCount('adults',-1)">−</button>
+                  <span class="cnt-val" id="adultsCount">2</span>
+                  <button class="cnt-btn" onclick="changeCount('adults',1)">+</button>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span style="font-size:.8rem;font-weight:700;color:var(--muted)" id="lblChildren">أطفال</span>
+                <div class="counter-ctrl">
+                  <button class="cnt-btn" onclick="changeCount('children',-1)">−</button>
+                  <span class="cnt-val" id="childrenCount">0</span>
+                  <button class="cnt-btn" onclick="changeCount('children',1)">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="search-field2">
+            <span class="sf2-label" id="sfStyle">🎯 نمط السفر</span>
+            <select class="sf2-select" id="travelStyleSelect" onchange="selectStyleFromDropdown(this.value)">
+              <option value="midrange" id="st_midrange">🎯 متوسط ومتوازن</option>
+              <option value="relaxed" id="st_relaxed">🌿 هادئ ومريح</option>
+              <option value="luxury" id="st_luxury">💎 فاخر وراقي</option>
+              <option value="business" id="st_business">💼 بيزنس</option>
+              <option value="culture" id="st_culture">🏛️ ثقافي وتاريخي</option>
+              <option value="adventure" id="st_adventure">⛺ مغامرة ونشاط</option>
+            </select>
+          </div>
+          <div class="search-field2">
+            <span class="sf2-label" id="sfPref">✨ تفضيلات</span>
+            <input class="sf2-select" type="text" id="preferences" placeholder="حلال، هادئ، رومانسي..."/>
+          </div>
+        </div>
+
+        <!-- STYLE DESCRIPTION -->
+        <div class="style-desc" id="styleDesc">
+          <span class="style-desc-icon">🎯</span>
+          <span id="styleDescText">نمط متوسط ومتوازن — مزيج من الراحة والتجربة بأسعار معقولة، مناسب لمعظم المسافرين.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRUST BADGES -->
+    <div class="trust-row">
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <span id="trust1">+50 وجهة سياحية</span>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <span id="trust2">خطة يومية مفصّلة</span>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <span id="trust3">مجاني بالكامل</span>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <span id="trust4">يدعم العربية والإنجليزية</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MAIN RESULTS ══ -->
+<main class="main" id="mainResults">
+  <div class="results-header">
+    <div>
+      <div class="results-title" id="resultsTitle">خطة رحلتك إلى باريس، فرنسا</div>
+      <div class="results-meta" id="resultsMeta">7 أيام · ميزانية 8,000 EUR · نمط متوسط ومتوازن</div>
+    </div>
+    <button class="print-btn" onclick="window.print()">
+      🖨️ <span id="printBtnText">طباعة الخطة</span>
+    </button>
+  </div>
+
+  <!-- STYLE HIGHLIGHTS BANNER -->
+  <div class="section" style="margin-bottom:20px;">
+    <div class="style-highlights" id="styleHighlights"></div>
+  </div>
+
+  <!-- SNAPSHOT -->
+  <div class="cards-row" id="summaryGrid"></div>
+
+  <!-- BUDGET -->
+  <div class="section">
+    <div class="section-top">
+      <div>
+        <div class="section-title-text" id="budgetTitle">توزيع الميزانية</div>
+        <div class="section-sub" id="budgetSub">تقسيم ذكي حسب نمط سفرك مع احتياطي طوارئ</div>
+      </div>
+      <div class="section-badge" id="budgetBadge">💰 ميزانية ذكية</div>
+    </div>
+    <div class="section-body">
+      <div class="cards-row five" id="budgetGrid"></div>
+    </div>
+  </div>
+
+  <!-- WEATHER -->
+  <div class="section">
+    <div class="section-top">
+      <div>
+        <div class="section-title-text" id="weatherTitle">الطقس والتوقعات</div>
+        <div class="section-sub" id="weatherSub">مؤشرات سريعة تساعدك على التخطيط</div>
+      </div>
+      <div class="section-badge" id="weatherBadge">🌤️ الطقس</div>
+    </div>
+    <div class="section-body">
+      <div class="cards-row" id="weatherGrid"></div>
+    </div>
+  </div>
+
+  <!-- ITINERARY -->
+  <div class="section">
+    <div class="section-top">
+      <div>
+        <div class="section-title-text" id="itinTitle">الجدول اليومي المطوّر</div>
+        <div class="section-sub" id="itinSub">خطة يومية كاملة مع الصباح والظهيرة والمساء وبديل احتياطي</div>
+      </div>
+      <div class="section-badge" id="itinBadge">📅 الخطة اليومية</div>
+    </div>
+    <div class="section-body">
+      <div class="day-cards" id="dayCards"></div>
+    </div>
+  </div>
+
+  <!-- FOOD -->
+  <div class="section">
+    <div class="section-top">
+      <div>
+        <div class="section-title-text" id="foodTitle">المطاعم والمقاهي</div>
+        <div class="section-sub" id="foodSub">اختر حسب نوع الوجبة أو المطبخ</div>
+      </div>
+      <div class="section-badge" id="foodBadge">🍽️ 50+ اقتراح</div>
+    </div>
+    <div class="section-body">
+      <div class="filter-bar" id="foodFilters"></div>
+      <div class="food-grid" id="foodList"></div>
+    </div>
+  </div>
+
+  <!-- TOURIST -->
+  <div class="section">
+    <div class="section-top">
+      <div>
+        <div class="section-title-text" id="touristTitle">المتاحف والمعالم والمناطق</div>
+        <div class="section-sub" id="touristSub">كل ما يحتاجه السائح في مكان واحد</div>
+      </div>
+      <div class="section-badge" id="touristBadge">🏛️ أساسيات السائح</div>
+    </div>
+    <div class="section-body">
+      <div class="tourist-grid" id="touristGrid"></div>
+    </div>
+  </div>
+
+  <!-- ESSENTIALS -->
+  <div class="section">
+    <div class="section-top">
+      <div>
+        <div class="section-title-text" id="essTitle">نصائح أساسية للسائح</div>
+        <div class="section-sub" id="essSub">مواصلات، إقامة، تسوق، ونصائح ذكية</div>
+      </div>
+      <div class="section-badge" id="essBadge">💡 نصائح</div>
+    </div>
+    <div class="section-body">
+      <div class="tips-grid" id="essentialsGrid"></div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-brand">Wander<span>U</span></div>
+  <div class="footer-sub" id="footerSub">منصة سفر ذكية · خطط رحلتك مجاناً في دقائق ✈️</div>
+</footer>
+
+<script>
+// ══ TRAVEL STYLES CONFIG ══
+const travelStyles = {
+  midrange: {
+    icon:'🎯',
+    descAr:'نمط متوسط ومتوازن — مزيج من الراحة والتجربة بأسعار معقولة، مناسب لمعظم المسافرين.',
+    descEn:'Mid-range & balanced — comfort meets experience at reasonable prices, ideal for most travelers.',
+    highlightsAr:['🏨 فنادق 4 نجوم','🍽️ مطاعم متنوعة','🎫 معالم رئيسية','🚇 مواصلات عامة','☕ مقاهي محلية'],
+    highlightsEn:['🏨 4-star hotels','🍽️ Varied dining','🎫 Main attractions','🚇 Public transport','☕ Local cafés'],
+    budget:{Flights:26,Hotel:28,Food:18,Transport:10,Activities:10,Shopping:5,Emergency:3}
+  },
+  relaxed: {
+    icon:'🌿',
+    descAr:'نمط هادئ ومريح — وتيرة بطيئة، أماكن مريحة، وتجارب بسيطة بعيداً عن الزحام.',
+    descEn:'Relaxed & easy — slow pace, comfortable spots, simple experiences away from crowds.',
+    highlightsAr:['🏡 شقق مريحة','🌅 تمشية صباحية','☕ مقاهي هادئة','🌳 حدائق وطبيعة','📚 استكشاف هادئ'],
+    highlightsEn:['🏡 Cozy apartments','🌅 Morning walks','☕ Quiet cafés','🌳 Parks & nature','📚 Relaxed exploration'],
+    budget:{Flights:22,Hotel:24,Food:22,Transport:12,Activities:8,Shopping:6,Emergency:6}
+  },
+  luxury: {
+    icon:'💎',
+    descAr:'نمط فاخر وراقي — فنادق 5 نجوم، مطاعم راقية، تجارب حصرية، وخدمة من الدرجة الأولى.',
+    descEn:'Luxury & premium — 5-star hotels, fine dining, exclusive experiences, and first-class service.',
+    highlightsAr:['🏰 فنادق 5 نجوم','🥂 مطاعم فاخرة','🚗 نقل خاص','🎭 تجارب حصرية','💆 سبا وعلاجات'],
+    highlightsEn:['🏰 5-star hotels','🥂 Fine dining','🚗 Private transfers','🎭 Exclusive experiences','💆 Spa & wellness'],
+    budget:{Flights:20,Hotel:40,Food:18,Transport:8,Activities:8,Shopping:4,Emergency:2}
+  },
+  business: {
+    icon:'💼',
+    descAr:'نمط بيزنس — فنادق مركزية مجهزة، مطاعم أعمال، انتقالات سريعة، وإنتاجية عالية.',
+    descEn:'Business style — centrally located premium hotels, business dining, fast transfers, and high productivity.',
+    highlightsAr:['🏢 فنادق مركزية','📋 غرف اجتماعات','✈️ درجة رجال الأعمال','🍱 مطاعم أعمال','⚡ نقل سريع'],
+    highlightsEn:['🏢 Central hotels','📋 Meeting rooms','✈️ Business class','🍱 Business dining','⚡ Fast transfers'],
+    budget:{Flights:30,Hotel:35,Food:15,Transport:10,Activities:5,Shopping:3,Emergency:2}
+  },
+  culture: {
+    icon:'🏛️',
+    descAr:'نمط ثقافي وتاريخي — متاحف، آثار، تراث، ومعرفة عميقة بتاريخ الوجهة.',
+    descEn:'Cultural & historical — museums, heritage sites, deep knowledge of the destination\'s history.',
+    highlightsAr:['🏛️ متاحف وآثار','📖 جولات إرشادية','🎨 معارض فنية','🕌 مواقع تراثية','📸 توثيق ثقافي'],
+    highlightsEn:['🏛️ Museums & ruins','📖 Guided tours','🎨 Art galleries','🕌 Heritage sites','📸 Cultural documentation'],
+    budget:{Flights:24,Hotel:22,Food:16,Transport:12,Activities:18,Shopping:4,Emergency:4}
+  },
+  adventure: {
+    icon:'⛺',
+    descAr:'نمط مغامرة ونشاط — رحلات خارجية، رياضات، مواقع طبيعية، وتجارب لا تُنسى.',
+    descEn:'Adventure & active — outdoor trips, sports, natural sites, and unforgettable experiences.',
+    highlightsAr:['🏕️ مخيمات طبيعية','🧗 رياضات مغامرة','🌊 أنشطة مائية','🥾 مسارات للمشي','🦅 رحلات خارجية'],
+    highlightsEn:['🏕️ Nature camps','🧗 Adventure sports','🌊 Water activities','🥾 Hiking trails','🦅 Outdoor trips'],
+    budget:{Flights:22,Hotel:18,Food:15,Transport:15,Activities:22,Shopping:4,Emergency:4}
+  }
+};
+
+// ══ COUNTRY/CITY DATA ══
+const countryCities = [
+  {ar:'المملكة العربية السعودية',en:'Saudi Arabia',cities:[{ar:'جدة',en:'Jeddah'},{ar:'الرياض',en:'Riyadh'},{ar:'الدمام',en:'Dammam'},{ar:'مكة المكرمة',en:'Mecca'},{ar:'المدينة المنورة',en:'Medina'},{ar:'تبوك',en:'Tabuk'},{ar:'أبها',en:'Abha'}]},
+  {ar:'الإمارات',en:'UAE',cities:[{ar:'دبي',en:'Dubai'},{ar:'أبوظبي',en:'Abu Dhabi'},{ar:'الشارقة',en:'Sharjah'}]},
+  {ar:'الكويت',en:'Kuwait',cities:[{ar:'الكويت',en:'Kuwait City'}]},
+  {ar:'قطر',en:'Qatar',cities:[{ar:'الدوحة',en:'Doha'}]},
+  {ar:'البحرين',en:'Bahrain',cities:[{ar:'المنامة',en:'Manama'}]},
+  {ar:'عُمان',en:'Oman',cities:[{ar:'مسقط',en:'Muscat'},{ar:'صلالة',en:'Salalah'}]},
+  {ar:'الأردن',en:'Jordan',cities:[{ar:'عمّان',en:'Amman'},{ar:'العقبة',en:'Aqaba'}]},
+  {ar:'مصر',en:'Egypt',cities:[{ar:'القاهرة',en:'Cairo'},{ar:'الإسكندرية',en:'Alexandria'},{ar:'الغردقة',en:'Hurghada'},{ar:'شرم الشيخ',en:'Sharm El-Sheikh'}]},
+  {ar:'تركيا',en:'Turkey',cities:[{ar:'إسطنبول',en:'Istanbul'},{ar:'أنطاليا',en:'Antalya'},{ar:'بودروم',en:'Bodrum'}]},
+  {ar:'فرنسا',en:'France',cities:[{ar:'باريس',en:'Paris'},{ar:'نيس',en:'Nice'},{ar:'ليون',en:'Lyon'}]},
+  {ar:'إيطاليا',en:'Italy',cities:[{ar:'روما',en:'Rome'},{ar:'ميلانو',en:'Milan'},{ar:'فلورنسا',en:'Florence'},{ar:'البندقية',en:'Venice'}]},
+  {ar:'إسبانيا',en:'Spain',cities:[{ar:'مدريد',en:'Madrid'},{ar:'برشلونة',en:'Barcelona'},{ar:'إشبيلية',en:'Seville'}]},
+  {ar:'المملكة المتحدة',en:'UK',cities:[{ar:'لندن',en:'London'},{ar:'مانشستر',en:'Manchester'},{ar:'إدنبرة',en:'Edinburgh'}]},
+  {ar:'ألمانيا',en:'Germany',cities:[{ar:'برلين',en:'Berlin'},{ar:'ميونخ',en:'Munich'},{ar:'فرانكفورت',en:'Frankfurt'}]},
+  {ar:'اليابان',en:'Japan',cities:[{ar:'طوكيو',en:'Tokyo'},{ar:'أوساكا',en:'Osaka'},{ar:'كيوتو',en:'Kyoto'}]},
+  {ar:'الولايات المتحدة',en:'USA',cities:[{ar:'نيويورك',en:'New York'},{ar:'لوس أنجلوس',en:'Los Angeles'},{ar:'ميامي',en:'Miami'},{ar:'لاس فيغاس',en:'Las Vegas'}]},
+  {ar:'ماليزيا',en:'Malaysia',cities:[{ar:'كوالالمبور',en:'Kuala Lumpur'},{ar:'لنكاوي',en:'Langkawi'}]},
+  {ar:'تايلاند',en:'Thailand',cities:[{ar:'بانكوك',en:'Bangkok'},{ar:'بوكيت',en:'Phuket'},{ar:'شيانغ ماي',en:'Chiang Mai'}]},
+  {ar:'سنغافورة',en:'Singapore',cities:[{ar:'سنغافورة',en:'Singapore'}]},
+  {ar:'المغرب',en:'Morocco',cities:[{ar:'مراكش',en:'Marrakech'},{ar:'الدار البيضاء',en:'Casablanca'},{ar:'فاس',en:'Fes'}]},
+  {ar:'اليونان',en:'Greece',cities:[{ar:'أثينا',en:'Athens'},{ar:'سانتوريني',en:'Santorini'},{ar:'ميكونوس',en:'Mykonos'}]},
+  {ar:'هولندا',en:'Netherlands',cities:[{ar:'أمستردام',en:'Amsterdam'}]},
+  {ar:'سويسرا',en:'Switzerland',cities:[{ar:'جنيف',en:'Geneva'},{ar:'زيورخ',en:'Zurich'}]},
+  {ar:'البرتغال',en:'Portugal',cities:[{ar:'لشبونة',en:'Lisbon'},{ar:'بورتو',en:'Porto'}]},
+  {ar:'أستراليا',en:'Australia',cities:[{ar:'سيدني',en:'Sydney'},{ar:'ملبورن',en:'Melbourne'}]},
+];
+
+// ══ CITY CATALOG ══
+const cityCatalog = {
+  Paris:{moodAr:'رومانسي ثقافي وفني',moodEn:'Romantic, cultural, artistic',weather:{high:22,low:13,textAr:'معتدل مع احتمال مطر خفيف',textEn:'Mild with light rain',crowdAr:'مرتفع',crowdEn:'High'},
+    areas:[['Le Marais','Historic walks & cafés','تمشية تاريخية ومقاهٍ'],['Saint-Germain','Elegant streets','شوارع أنيقة ومعارض'],['Montmartre','Views & artists','إطلالات وفنانون'],['Champs-Élysées','Flagship stores','متاجر ومعالم كلاسيكية']],
+    tourist:[['Louvre Museum','museum','World-famous masterpieces','تحف عالمية وقاعات أيقونية'],['Musée d\'Orsay','museum','Impressionist art riverside','فن انطباعي رائع'],['Eiffel Tower','landmark','Classic Paris icon','رمز باريس الخالد'],['Seine River Cruise','landmark','Scenic city intro','جولة بحرية جميلة'],['Galeries Lafayette','shopping','Luxury retail & rooftop','تسوق فاخر وإطلالة'],['Le Marais','area','Lively arts district','حي نابض بالحياة'],['Latin Quarter','area','Student energy & bookstores','روح شبابية ومكتبات'],['Palais Garnier','landmark','Grand opera house','أوبرا باريس المهيبة']],
+    tips:{transportEn:['Buy Navigo weekly card for unlimited metro.','Book skip-the-line museum tickets online.','Vélib bike rentals for short distances.'],transportAr:['اشترِ بطاقة Navigo الأسبوعية للمترو.','احجز تذاكر المتاحف إلكترونياً بلا طابور.','استأجر دراجة Vélib للمسافات القصيرة.'],stayEn:['Le Marais: lively & central.','Saint-Germain: polished & elegant.','Montmartre: charming & affordable.'],stayAr:['لو ماريه: حيوي ومركزي.','سان جيرمان: راقٍ وأنيق.','مونمارتر: ساحر وبأسعار معقولة.'],shoppingEn:['Tax refund available for non-EU visitors.','Galeries Lafayette for variety.','Marché aux Puces for vintage finds.'],shoppingAr:['استرداد ضريبي للزوار من خارج أوروبا.','Galeries Lafayette للتنوع.','Marché aux Puces للقطع العتيقة.'],smartEn:['Many museums are free on first Sunday.','Book popular restaurants weeks ahead.','Picnic by the Seine — a Parisian tradition.'],smartAr:['متاحف كثيرة مجانية الأحد الأول من كل شهر.','احجز المطاعم الشهيرة قبل أسابيع.','نزهة على ضفاف السين — تقليد باريسي أصيل.']}},
+  Tokyo:{moodAr:'منظم وحديث وثري بالتجارب',moodEn:'Organized, futuristic, experience-rich',weather:{high:25,low:17,textAr:'لطيف ومريح',textEn:'Pleasant & comfortable',crowdAr:'متوسط',crowdEn:'Moderate'},
+    areas:[['Shibuya','Fashion & nightlife','موضة وحياة ليلية'],['Asakusa','Traditional temples','معابد تقليدية'],['Ginza','Luxury shopping','تسوق فاخر'],['Shinjuku','Transport hub & variety','مركز تنقل وتنوع']],
+    tourist:[['Senso-ji','landmark','Historic temple district','معبد تاريخي شهير'],['teamLab Planets','museum','Immersive digital art','فن رقمي غامر'],['Tokyo Skytree','landmark','Panoramic city views','إطلالة بانورامية'],['Ginza','shopping','Luxury retail','تسوق فاخر'],['Ueno Museums','museum','Museum cluster & parks','متاحف وحدائق'],['Shibuya Crossing','area','Iconic city crossing','التقاطع الأيقوني'],['Meiji Shrine','landmark','Forested calm shrine','مزار هادئ بين الأشجار'],['Yanaka','area','Old Tokyo neighborhood','طابع طوكيو القديمة']],
+    tips:{transportEn:['IC Suica card covers all trains.','Plan neighborhoods by day to save time.','Trains run until midnight — reliable.'],transportAr:['بطاقة IC Suica تغطي كل القطارات.','خطط الأحياء يومياً لتوفير الوقت.','القطارات تعمل حتى منتصف الليل.'],stayEn:['Shinjuku for transport access.','Ginza for luxury.','Asakusa for traditional feel.'],stayAr:['شينجوكو لسهولة التنقل.','جينزا للفخامة.','أساكوسا للطابع التقليدي.'],shoppingEn:['Tax-free shopping in large stores.','Akihabara for electronics.','Harajuku for unique fashion.'],shoppingAr:['تسوق بدون ضريبة في المتاجر الكبرى.','أكيهابارا للإلكترونيات.','هاراجوكو للموضة المميزة.'],smartEn:['Convenience stores have great cheap food.','Book teamLab weeks in advance.','Download Google Maps offline.'],smartAr:['متاجر الراحة تقدم طعاماً رخيصاً وجيداً.','احجز teamLab قبل أسابيع.','حمّل خرائط Google بدون إنترنت.']}},
+  Dubai:{moodAr:'فاخر وسهل ومتنوع',moodEn:'Luxury, easy, diverse',weather:{high:35,low:27,textAr:'حار ومشمس',textEn:'Hot & sunny',crowdAr:'متوسط إلى مرتفع',crowdEn:'Moderate to high'},
+    areas:[['Downtown Dubai','Burj Khalifa & Dubai Mall','برج خليفة ودبي مول'],['Dubai Marina','Waterfront dining','ممشى بحري ومطاعم'],['Jumeirah','Beaches & cafés','شواطئ ومقاهٍ أنيقة'],['Al Seef','Old Dubai charm','أجواء دبي القديمة']],
+    tourist:[['Burj Khalifa','landmark','Iconic skyline view','إطلالة أيقونية على الأفق'],['Museum of the Future','museum','Futuristic exhibits','معروضات مستقبلية'],['Dubai Mall','shopping','Retail & aquarium','تسوق وأكواريوم'],['Al Fahidi','area','Heritage zone','منطقة تراثية'],['Dubai Marina Walk','landmark','Evening stroll','ممشى مسائي جميل'],['Global Village','shopping','Seasonal entertainment','تسوق وترفيه موسمي'],['Jumeirah Mosque','landmark','Cultural architecture','عمارة ثقافية'],['City Walk','area','Lifestyle district','منطقة مفتوحة عصرية']],
+    tips:{transportEn:['Metro covers Downtown & Marina well.','Use Careem or Uber for short trips.','Dubai Tram convenient near Marina.'],transportAr:['المترو يغطي داون تاون والمارينا.','استخدم كريم أو أوبر للرحلات القصيرة.','ترام دبي مناسب قرب المارينا.'],stayEn:['Downtown for first visit.','Marina for leisure vibe.','JBR for beach access.'],stayAr:['داون تاون للزيارة الأولى.','المارينا للاسترخاء.','JBR لقرب الشاطئ.'],shoppingEn:['Dubai Duty Free at airport.','Mall of the Emirates for variety.','Gold Souk for jewelry.'],shoppingAr:['Dubai Duty Free في المطار.','مول الإمارات للتنوع.','سوق الذهب للمجوهرات.'],smartEn:['Outdoor activities after sunset only.','Book Burj Khalifa top floor in advance.','Friday brunch is a Dubai tradition.'],smartAr:['الأنشطة الخارجية بعد الغروب فقط.','احجز أعلى برج خليفة مسبقاً.','برانش الجمعة تقليد دبي الشهير.']}},
+  London:{moodAr:'تاريخي وثقافي وحيوي',moodEn:'Historic, cultural, vibrant',weather:{high:18,low:10,textAr:'ملبّد وبارد مع مطر',textEn:'Overcast & cool',crowdAr:'مرتفع',crowdEn:'High'},
+    areas:[['Westminster','Big Ben & Parliament','بيغ بن والبرلمان'],['Shoreditch','Art & street food','فن وأكل شعبي'],['South Bank','Thames & museums','التيمز والمتاحف'],['Notting Hill','Markets & color','أسواق وشوارع ملونة']],
+    tourist:[['British Museum','museum','World artifacts','قطع أثرية عالمية'],['Tower of London','landmark','Royal history','تاريخ ملكي'],['Tate Modern','museum','Contemporary art','فن معاصر'],['Camden Market','shopping','Eclectic market','سوق متنوع'],['Hyde Park','area','Grand parkland','حديقة كبرى'],['Covent Garden','area','Shopping & street art','تسوق وفن الشارع'],['The Shard','landmark','Panoramic views','إطلالة بانورامية'],['National Gallery','museum','Masterpiece paintings','لوحات فنية خالدة']],
+    tips:{transportEn:['Oyster card for tube & buses.','Walk between central sights.','Night Tube runs on weekends.'],transportAr:['بطاقة Oyster للمترو والحافلات.','تمشّ بين المعالم المركزية.','مترو ليلي في عطلات نهاية الأسبوع.'],stayEn:['Zone 1 for convenience.','Kensington for upscale.','Shoreditch for trendy vibes.'],stayAr:['المنطقة 1 للراحة.','كنسينغتون للراقي.','شورديتش للعصري.'],shoppingEn:['Oxford Street for variety.','Harrods for luxury.','Borough Market for food.'],shoppingAr:['أكسفورد ستريت للتنوع.','هارودز للفخامة.','سوق بوروه للطعام.'],smartEn:['Many museums free entry.','Book restaurants in advance.','Rain gear always recommended.'],smartAr:['متاحف كثيرة بالمجان.','احجز المطاعم مسبقاً.','أحضر معك مظلة دائماً.']}},
+  Istanbul:{moodAr:'تاريخي عميق بين قارتين',moodEn:'Deeply historic, two continents',weather:{high:24,low:14,textAr:'معتدل ومتغير',textEn:'Mild & variable',crowdAr:'مرتفع جداً',crowdEn:'Very high'},
+    areas:[['Sultanahmet','Mosques & palaces','مساجد وقصور'],['Beyoğlu','Modern life','حياة عصرية ومطاعم'],['Grand Bazaar','Shopping','تسوق في السوق المسقوف'],['Bosphorus','Waterside views','إطلالات على البوسفور']],
+    tourist:[['Hagia Sophia','landmark','Byzantine & Ottoman','معجزة بيزنطية عثمانية'],['Topkapi Palace','museum','Ottoman treasury','خزينة عثمانية'],['Grand Bazaar','shopping','Thousands of shops','آلاف المحلات'],['Blue Mosque','landmark','Tiled interior','داخلية خزفية مذهلة'],['Bosphorus Cruise','landmark','Two continents','قارتان بمنظر واحد'],['Spice Bazaar','shopping','Fragrant market','سوق البهارات'],['Galata Tower','landmark','City views','إطلالة على المدينة'],['Dolmabahçe Palace','museum','19th-century opulence','قصر فاخر من القرن 19']],
+    tips:{transportEn:['Istanbulkart for all transport.','Ferries are scenic & cheap.','Walk Istiklal Avenue in Beyoğlu.'],transportAr:['بطاقة Istanbulkart لكل التنقلات.','العبّارات جميلة وبأسعار معقولة.','تمشّ في شارع الاستقلال.'],stayEn:['Sultanahmet for history.','Beyoğlu for nightlife.','Besiktas for local feel.'],stayAr:['سلطانأحمد للتاريخ.','بيوغلو للحياة الليلية.','بشيكطاش للطابع المحلي.'],shoppingEn:['Bargaining expected in bazaars.','Leather & ceramics excellent buys.'],shoppingAr:['التفاوض متوقع في الأسواق.','المنتجات الجلدية والخزفية ممتازة.'],smartEn:['Book Hagia Sophia time online.','Try traditional Turkish breakfast.'],smartAr:['احجز آيا صوفيا إلكترونياً.','جرّب الفطور التركي التقليدي.']}}
+};
+
+// ══ STATE ══
+let currentLang = 'ar';
+let currentStyle = 'midrange';
+let currentMealFilter = 'all';
+let generated = {};
+
+// ══ TRANSLATIONS ══
+const T = {
+  ar:{
+    brandSub:'مخطط السفر الذكي',nlHome:'الرئيسية',nlExplore:'استكشف',nlTips:'نصائح',
+    heroEyebrow:'مخطط رحلتك الذكي — ابدأ الآن مجاناً',
+    heroH1:'خطط رحلتك القادمة مع <em>WanderU</em>',
+    heroSub:'خطط يومية مفصّلة · توزيع الميزانية · أفضل المطاعم والمعالم · توقعات الطقس',
+    st_midrange:'متوسط ومتوازن',st_relaxed:'هادئ ومريح',st_luxury:'فاخر وراقي',
+    st_business:'بيزنس',st_culture:'ثقافي وتاريخي',st_adventure:'مغامرة ونشاط',
+    sfStyle:'🎯 نمط السفر',
+    sfDepCountry:'🛫 دولة المغادرة',sfDepCity:'📍 مدينة المغادرة',
+    sfDesCountry:'🌍 دولة الوجهة',sfDesCity:'🏙️ مدينة الوجهة',
+    sfDate:'📅 الشهر والتاريخ',sfDays:'🗓️ عدد الأيام',sfBudget:'💰 الميزانية',
+    sfCurrency:'💱 العملة',sfTravelers:'👥 نوع المسافرين',sfPref:'✨ تفضيلات',
+    searchBtnText:'ابحث',
+    opt_solo:'فردي',opt_couple:'زوجان',opt_family:'عائلة (4 أفراد)',opt_group:'مجموعة',
+    trust1:'+50 وجهة سياحية',trust2:'خطة يومية مفصّلة',trust3:'مجاني بالكامل',trust4:'يدعم العربية والإنجليزية',
+    budgetTitle:'توزيع الميزانية',budgetSub:'تقسيم ذكي حسب نمط سفرك',budgetBadge:'💰 ميزانية ذكية',
+    weatherTitle:'الطقس والتوقعات',weatherSub:'مؤشرات سريعة للتخطيط',weatherBadge:'🌤️ الطقس',
+    itinTitle:'الجدول اليومي المطوّر',itinSub:'خطة يومية كاملة مع الصباح والظهيرة والمساء',itinBadge:'📅 الخطة اليومية',
+    foodTitle:'المطاعم والمقاهي',foodSub:'اختر حسب نوع الوجبة',foodBadge:'🍽️ 50+ اقتراح',
+    touristTitle:'المتاحف والمعالم والمناطق',touristSub:'كل ما يحتاجه السائح',touristBadge:'🏛️ أساسيات',
+    essTitle:'نصائح أساسية للسائح',essSub:'مواصلات وإقامة وتسوق',essBadge:'💡 نصائح',
+    printBtnText:'طباعة الخطة',footerSub:'منصة سفر ذكية · خطط رحلتك مجاناً في دقائق ✈️',
+    snap_budget:'الميزانية',snap_style:'نمط الرحلة',snap_mood:'طابع الوجهة',snap_focus:'الأولوية',
+    wHigh:'العظمى',wLow:'الصغرى',wCond:'الطقس',wCrowd:'الازدحام',
+    day:'اليوم',morning:'☀️ الصباح',noon:'🌤️ الظهيرة',evening:'🌙 المساء',backup:'🔄 بديل',
+    walkable:'مناسب للمشي',dayCost:'تكلفة اليوم',openMap:'فتح الخريطة',
+    all:'الكل',breakfast:'إفطار',lunch:'غداء',dinner:'عشاء',cafe:'مقهى',dessert:'حلويات',
+    museum:'متحف',area:'منطقة',shopping:'تسوق',landmark:'معلم',
+    transportTips:'المواصلات',stayTips:'مناطق الإقامة',shoppingTips:'التسوق',smartTips:'نصائح ذكية',
+    tipIcons:{transportTips:'🚇',stayTips:'🏨',shoppingTips:'🛍️',smartTips:'💡'},
+    catNames:{Flights:'الطيران',Hotel:'الفندق',Food:'الطعام',Transport:'التنقل',Activities:'الأنشطة',Shopping:'التسوق',Emergency:'الطوارئ'},
+  },
+  en:{
+    brandSub:'Smart Travel Planner',nlHome:'Home',nlExplore:'Explore',nlTips:'Tips',
+    heroEyebrow:'Your smart travel planner — Start free now',
+    heroH1:'Plan your next trip with <em>WanderU</em>',
+    heroSub:'Detailed daily plans · Budget breakdown · Top restaurants & landmarks · Weather insights',
+    st_midrange:'Mid-range',st_relaxed:'Relaxed',st_luxury:'Luxury',
+    st_business:'Business',st_culture:'Cultural',st_adventure:'Adventure',
+    sfStyle:'🎯 Travel Style',
+    sfDepCountry:'🛫 Departure Country',sfDepCity:'📍 Departure City',
+    sfDesCountry:'🌍 Destination Country',sfDesCity:'🏙️ Destination City',
+    sfDate:'📅 Travel Date',sfDays:'🗓️ Days',sfBudget:'💰 Budget',
+    sfCurrency:'💱 Currency',sfTravelers:'👥 Travelers',sfPref:'✨ Preferences',
+    searchBtnText:'Search',
+    opt_solo:'Solo',opt_couple:'Couple',opt_family:'Family of 4',opt_group:'Group',
+    trust1:'50+ destinations',trust2:'Detailed daily plan',trust3:'Completely free',trust4:'Arabic & English',
+    budgetTitle:'Budget Breakdown',budgetSub:'Smart split based on your travel style',budgetBadge:'💰 Smart Budget',
+    weatherTitle:'Weather Outlook',weatherSub:'Quick planning indicators',weatherBadge:'🌤️ Weather',
+    itinTitle:'Enhanced Daily Itinerary',itinSub:'Full day plan with morning, afternoon, evening & backup',itinBadge:'📅 Daily Plan',
+    foodTitle:'Restaurants & Cafés',foodSub:'Filter by meal type',foodBadge:'🍽️ 50+ Picks',
+    touristTitle:'Museums, Landmarks & Areas',touristSub:'Everything a tourist needs',touristBadge:'🏛️ Essentials',
+    essTitle:'Tourist Essentials',essSub:'Transport, stay, shopping & smart tips',essBadge:'💡 Tips',
+    printBtnText:'Print Plan',footerSub:'Smart travel platform · Plan your trip free in minutes ✈️',
+    snap_budget:'Budget',snap_style:'Travel Style',snap_mood:'Destination Vibe',snap_focus:'Priority',
+    wHigh:'High Temp',wLow:'Low Temp',wCond:'Conditions',wCrowd:'Crowd Level',
+    day:'Day',morning:'☀️ Morning',noon:'🌤️ Afternoon',evening:'🌙 Evening',backup:'🔄 Backup',
+    walkable:'Walkable',dayCost:'Day Cost',openMap:'Open Map',
+    all:'All',breakfast:'Breakfast',lunch:'Lunch',dinner:'Dinner',cafe:'Café',dessert:'Dessert',
+    museum:'Museum',area:'Area',shopping:'Shopping',landmark:'Landmark',
+    transportTips:'Transport',stayTips:'Best Areas',shoppingTips:'Shopping',smartTips:'Smart Tips',
+    tipIcons:{transportTips:'🚇',stayTips:'🏨',shoppingTips:'🛍️',smartTips:'💡'},
+    catNames:{Flights:'Flights',Hotel:'Hotel',Food:'Food',Transport:'Transport',Activities:'Activities',Shopping:'Shopping',Emergency:'Emergency'},
+  }
+};
+function t(k){return T[currentLang][k]||k;}
+
+// ══ STYLE LOGIC ══
+function selectStyle(btn){
+  currentStyle = btn ? btn.dataset.style : currentStyle;
+  const s = travelStyles[currentStyle];
+  document.getElementById('styleDescText').textContent = currentLang==='ar' ? s.descAr : s.descEn;
+  const sel = document.getElementById('travelStyleSelect');
+  if(sel) sel.value = currentStyle;
+  generatePlan();
+}
+function selectStyleFromDropdown(val){
+  currentStyle = val;
+  const s = travelStyles[currentStyle];
+  document.getElementById('styleDescText').textContent = currentLang==='ar' ? s.descAr : s.descEn;
+  generatePlan();
+}
+
+function buildStyleHighlights(){
+  const s = travelStyles[currentStyle];
+  const items = currentLang==='ar' ? s.highlightsAr : s.highlightsEn;
+  const wrap = document.getElementById('styleHighlights');
+  wrap.innerHTML = items.map(i=>`<div class="sh-item">${i}</div>`).join('');
+}
+
+// ══ DROPDOWNS ══
+function populateCountryDropdowns(){
+  const depSel = document.getElementById('departureCountry');
+  const desSel = document.getElementById('destinationCountry');
+  depSel.innerHTML = ''; desSel.innerHTML = '';
+  countryCities.forEach((c,i)=>{
+    const name = currentLang==='ar' ? c.ar : c.en;
+    depSel.insertAdjacentHTML('beforeend',`<option value="${i}">${name}</option>`);
+    desSel.insertAdjacentHTML('beforeend',`<option value="${i}">${name}</option>`);
+  });
+  depSel.value = 0;   // Saudi Arabia default departure
+  desSel.value = 9;   // France default destination
+  updateDepartureCities(true);
+  updateDestinationCities(true);
+}
+function updateDepartureCities(init){
+  const idx = parseInt(document.getElementById('departureCountry').value);
+  const sel = document.getElementById('departureCity');
+  sel.innerHTML = '';
+  countryCities[idx].cities.forEach(c=>{
+    const name = currentLang==='ar' ? c.ar : c.en;
+    sel.insertAdjacentHTML('beforeend',`<option value="${c.en}">${name}</option>`);
+  });
+  if(!init) generatePlan();
+}
+function updateDestinationCities(init){
+  const idx = parseInt(document.getElementById('destinationCountry').value);
+  const sel = document.getElementById('destinationCity');
+  sel.innerHTML = '';
+  countryCities[idx].cities.forEach(c=>{
+    const name = currentLang==='ar' ? c.ar : c.en;
+    sel.insertAdjacentHTML('beforeend',`<option value="${c.en}">${name}</option>`);
+  });
+  const paris = Array.from(sel.options).find(o=>o.value==='Paris');
+  if(paris) sel.value = 'Paris';
+  if(!init) generatePlan();
+}
+
+// ══ BUDGET ══
+function updateBudgetFromSelect(){ generatePlan(); }
+
+// ══ RESTAURANTS ══
+function buildRestaurants(city){
+  const pNames=['Le Petit Matin','Maison du Brunch','Café Seine','Boulangerie Lumière','Rive Gauche','Montmartre Morning','Croissant Atelier','Jardin de Paris','Blue Plate Bistro','Le Marché','Rue Saint Lunch','Atelier Parisien','Bistro République','Louvre Terrace','Cedar & Olive','Seine Grill','Le Marais Kitchen','Opera Table','Belle Époque','Velvet Supper','Rooftop Étoile','Golden Truffle','Café de l\'Art','Espresso & Crumbs','Left Bank Roast','Moonlight Pâtisserie','Crème House','Berry Tart Bar','Paris Sweet Atelier','Truffle Pasta','Rivoli Steak','Halal Gourmet Paris','Garden Bowl','Falafel Marais','Mediterraneo','Brunch Botanique','Morning Butter','Paris Pancake Lab','River Candle Dinner','Signature Lunch','Evening Ember','Luna Pasta','Royal Grill','Maison Soufflé','Midnight Crêpe'];
+  const tNames=['Sakura Morning','Tsukiji Fish Bar','Ramen Zen','Ginza Steak','Shibuya Café','Asakusa Soba','Tempura Aoi','Sushi Sora','Matcha House','Wagyu Corner','Bento Garden','Mochi Sweet Shop','Udon Station','Yakitori Bar','Tokyo Dessert Lab'];
+  const gNames=['Urban Breakfast Lab','Morning Avenue','Central Bistro','Street Lunch Co.','Signature Grill','Evening Terrace','Cedar Café','Skyline Bites','Riverside Dining','Olive & Thyme','Sweet House','Espresso Lab','Dessert Garden','Golden Spoon','Market Plate'];
+  const base = city==='Paris'?pNames:city==='Tokyo'?tNames:gNames;
+  const meals=['breakfast','breakfast','lunch','lunch','dinner','dinner','cafe','dessert'];
+  const zones = city==='Paris'?['Le Marais','Saint-Germain','Montmartre','Opera','Champs-Élysées','Latin Quarter','Louvre','Rive Gauche']:city==='Tokyo'?['Shibuya','Asakusa','Shinjuku','Ginza','Ueno','Harajuku']:['Downtown','Old Town','Waterfront','Cultural Quarter'];
+  const cuis=['French','Italian','Halal','Mediterranean','Steakhouse','Seafood','Bakery','Fusion','Japanese','Healthy'];
+
+  // Style-based score boost
+  const luxStyles=['luxury','business'];
+  const items=[];
+  const total = city==='Paris'?45:20;
+  for(let i=0;i<total;i++){
+    const name=base[i%base.length]+(i>=base.length?' '+(Math.floor(i/base.length)+1):'');
+    const meal=meals[i%meals.length];
+    const cuisine=cuis[i%cuis.length];
+    const zone=zones[i%zones.length];
+    let score=(4.2+((i%8)*.1)).toFixed(1);
+    if(luxStyles.includes(currentStyle)&&cuisine==='French') score=(parseFloat(score)+.3).toFixed(1);
+    items.push({name,meal,cuisine,zone,score,
+      price:currentStyle==='luxury'||currentStyle==='business'?['$$$','$$$$'][i%2]:['$$','$$$'][i%2],
+      descEn:`${cuisine} spot in ${zone} — great for ${meal==='cafe'?'coffee & work':meal}.`,
+      descAr:`وجهة ${cuisine} في ${zone} — مثالية لـ${meal==='cafe'?'القهوة والعمل':meal==='breakfast'?'الإفطار':meal==='lunch'?'الغداء':meal==='dinner'?'العشاء':'الحلويات'}.`,
+      map:`https://www.google.com/maps/search/${encodeURIComponent(name+' '+city)}`
+    });
+  }
+  return items;
+}
+
+// ══ BUILD SECTIONS ══
+function buildSummary(data){
+  const g=document.getElementById('summaryGrid');
+  g.innerHTML='';
+  const focusMap={relaxed:currentLang==='ar'?'راحة وتجربة':'Rest & experience',midrange:currentLang==='ar'?'طعام + ثقافة + تمشية':'Food + culture + strolling',luxury:currentLang==='ar'?'فخامة وحصرية':'Luxury & exclusivity',business:currentLang==='ar'?'إنتاجية واجتماعات':'Productivity & meetings',culture:currentLang==='ar'?'تاريخ وفن وثقافة':'History, art & culture',adventure:currentLang==='ar'?'مغامرة وطبيعة':'Adventure & nature'};
+  const cards=[
+    {icon:'💰',label:t('snap_budget'),value:data.formattedBudget,note:currentLang==='ar'?'توزيع متوازن على أساسيات الرحلة':'Balanced across trip essentials'},
+    {icon:'✈️',label:t('snap_style'),value:document.getElementById('travelStyleSelect')?.options[document.getElementById('travelStyleSelect')?.selectedIndex]?.text?.replace(/^[^a-zA-Zأ-ي]+/,'')||currentStyle,note:currentLang==='ar'?'يؤثر على الإقامة والطعام والأنشطة':'Affects accommodation, food & activities'},
+    {icon:'🌍',label:t('snap_mood'),value:currentLang==='ar'?data.city.moodAr:data.city.moodEn,note:currentLang==='ar'?'طابع الوجهة المختارة':'The vibe of your destination'},
+    {icon:'🎯',label:t('snap_focus'),value:focusMap[currentStyle]||'',note:currentLang==='ar'?'محور تجربتك في هذه الرحلة':'Your experience focus for this trip'}
+  ];
+  cards.forEach(c=>{
+    g.insertAdjacentHTML('beforeend',`<div class="stat-card"><div class="sc-icon">${c.icon}</div><div class="sc-label">${c.label}</div><div class="sc-value" style="font-size:1.1rem">${c.value}</div><div class="sc-note">${c.note}</div></div>`);
+  });
+  document.getElementById('resultsTitle').textContent = currentLang==='ar'?`خطة رحلتك إلى ${data.destination}`:`Your trip plan to ${data.destination}`;
+  const days=document.getElementById('duration').options[document.getElementById('duration').selectedIndex].text;
+  document.getElementById('resultsMeta').textContent = currentLang==='ar'
+    ? `${days} · ميزانية ${data.formattedBudget} · ${(document.getElementById('travelStyleSelect')?.selectedOptions[0]?.text||'').replace(/^\S+\s/,'')}`
+    : `${days} · Budget ${data.formattedBudget} · ${(document.getElementById('travelStyleSelect')?.selectedOptions[0]?.text||'').replace(/^\S+\s/,'')}`;
+}
+
+function buildBudget(data){
+  const g=document.getElementById('budgetGrid');
+  g.innerHTML='';
+  const s=travelStyles[currentStyle];
+  const cats=Object.entries(s.budget);
+  const catN=t('catNames');
+  cats.forEach(([name,pct])=>{
+    const amt=Math.round((data.budget*pct)/100);
+    const label=catN[name]||name;
+    g.insertAdjacentHTML('beforeend',`<div class="stat-card"><div class="sc-label">${label}</div><div class="sc-value">${amt.toLocaleString(currentLang==='ar'?'ar-SA':'en-US')} ${data.currency}</div><div class="sc-note">${pct}%</div><div class="sc-bar"><div class="sc-fill" style="width:${pct*3}%"></div></div></div>`);
+  });
+}
+
+function buildWeather(data){
+  const g=document.getElementById('weatherGrid');
+  const w=data.city.weather;
+  g.innerHTML='';
+  const rows=[
+    {icon:'🌡️',label:t('wHigh'),value:`${w.high}°C`,note:currentLang==='ar'?'أفضل وقت للخروج نهاراً':'Ideal for daytime outings'},
+    {icon:'🌙',label:t('wLow'),value:`${w.low}°C`,note:currentLang==='ar'?'أضف طبقة خفيفة مساءً':'Bring a light layer for evenings'},
+    {icon:'⛅',label:t('wCond'),value:currentLang==='ar'?w.textAr:w.textEn,note:currentLang==='ar'?'خذ معك مظلة للطوارئ':'Keep an umbrella handy'},
+    {icon:'👥',label:t('wCrowd'),value:currentLang==='ar'?w.crowdAr:w.crowdEn,note:currentLang==='ar'?'احجز المعالم الشهيرة مسبقاً':'Book popular spots in advance'}
+  ];
+  rows.forEach(r=>{
+    g.insertAdjacentHTML('beforeend',`<div class="stat-card"><div class="sc-icon">${r.icon}</div><div class="sc-label">${r.label}</div><div class="sc-value" style="font-size:1.15rem">${r.value}</div><div class="sc-note">${r.note}</div></div>`);
+  });
+}
+
+function buildItinerary(data){
+  const wrap=document.getElementById('dayCards');
+  wrap.innerHTML='';
+  const days=Number(data.duration);
+  const areas=data.city.areas;
+  // Style-based slot content
+  const styleSlots={
+    morning:{luxury:currentLang==='ar'?'إفطار في مطعم فاخر':'Luxury breakfast',business:currentLang==='ar'?'إفطار عمل ثم اجتماع':'Business breakfast + meeting',culture:currentLang==='ar'?'زيارة متحف صباحي':'Morning museum visit',adventure:currentLang==='ar'?'نشاط خارجي صباحي':'Morning outdoor activity',relaxed:currentLang==='ar'?'استيقاظ متأخر + قهوة':'Late rise & coffee',midrange:currentLang==='ar'?'إفطار محلي + جولة':'Local breakfast + walk'},
+    noon:{luxury:currentLang==='ar'?'غداء في مطعم مرموق':'Fine dining lunch',business:currentLang==='ar'?'غداء عمل + لقاءات':'Business lunch + meetings',culture:currentLang==='ar'?'جولة إرشادية مفصّلة':'Guided cultural tour',adventure:currentLang==='ar'?'رياضة أو رحلة طبيعية':'Sport or nature trip',relaxed:currentLang==='ar'?'تمشية هادئة + غداء':'Relaxed walk + lunch',midrange:currentLang==='ar'?'زيارة معلم + غداء بيستروه':'Attraction + bistro lunch'}
+  };
+  for(let i=1;i<=days;i++){
+    const area=areas[(i-1)%areas.length];
+    const daily=Math.round((data.budget*.52)/days);
+    const rests=data.restaurants;
+    const bf=rests.find(r=>r.meal==='breakfast')||rests[0];
+    const ln=rests.find(r=>r.meal==='lunch')||rests[1];
+    const dn=rests.find(r=>r.meal==='dinner')||rests[2];
+    const attr=data.city.tourist[(i-1)%data.city.tourist.length];
+    const backup=data.city.tourist[(i+3)%data.city.tourist.length];
+    const areaName=currentLang==='ar'?area[2]:area[1];
+    const mornTip=styleSlots.morning[currentStyle];
+    const noonTip=styleSlots.noon[currentStyle];
+    wrap.insertAdjacentHTML('beforeend',`
+      <div class="day-card">
+        <div class="day-head">
+          <div class="day-num">${t('day')} ${i} — ${areaName}</div>
+          <div class="day-badges">
+            <span class="day-badge">🚶 ${t('walkable')}</span>
+            <span class="day-badge">💳 ${t('dayCost')}: ${daily.toLocaleString(currentLang==='ar'?'ar-SA':'en-US')} ${data.currency}</span>
+          </div>
+        </div>
+        <div class="day-slots">
+          <div class="slot"><div class="slot-head"><span class="slot-icon">☀️</span><span class="slot-label">${t('morning')}</span></div><ul>
+            <li>${mornTip}</li>
+            <li>${currentLang==='ar'?'إفطار في':'Breakfast at'} ${bf.name}</li>
+            <li>${currentLang==='ar'?'جولة في '+area[0]:'Walk around '+area[0]}</li>
+          </ul></div>
+          <div class="slot"><div class="slot-head"><span class="slot-icon">🌤️</span><span class="slot-label">${t('noon')}</span></div><ul>
+            <li>${noonTip}</li>
+            <li>${currentLang==='ar'?'زيارة '+attr[0]:'Visit '+attr[0]}</li>
+            <li>${currentLang==='ar'?'غداء في '+ln.name:'Lunch at '+ln.name}</li>
+          </ul></div>
+          <div class="slot"><div class="slot-head"><span class="slot-icon">🌙</span><span class="slot-label">${t('evening')}</span></div><ul>
+            <li>${currentLang==='ar'?'تمشية مسائية في '+area[0]:'Evening stroll — '+area[0]}</li>
+            <li>${currentLang==='ar'?'عشاء في '+dn.name:'Dinner at '+dn.name}</li>
+            <li>${currentLang==='ar'?'إنهاء اليوم بإطلالة':'End with a scenic view'}</li>
+          </ul></div>
+          <div class="slot"><div class="slot-head"><span class="slot-icon">🔄</span><span class="slot-label">${t('backup')}</span></div><ul>
+            <li>${currentLang==='ar'?'بديل: '+backup[0]:'Alt: '+backup[0]}</li>
+            <li>${currentLang==='ar'?'مقهى للعمل أو الراحة':'Café for work or rest'}</li>
+            <li>${currentLang==='ar'?'احجز مبكراً إن كان شهيراً':'Book ahead if popular'}</li>
+          </ul></div>
+        </div>
+      </div>`);
+  }
+}
+
+function buildFoodFilters(){
+  const wrap=document.getElementById('foodFilters');
+  wrap.innerHTML='';
+  ['all','breakfast','lunch','dinner','cafe','dessert'].forEach(f=>{
+    wrap.insertAdjacentHTML('beforeend',`<button class="f-btn ${currentMealFilter===f?'active':''}" onclick="setMealFilter('${f}')">${t(f)}</button>`);
+  });
+}
+function setMealFilter(f){currentMealFilter=f;buildFoodFilters();buildFoodList();}
+function buildFoodList(){
+  const wrap=document.getElementById('foodList');
+  const list=generated.restaurants||[];
+  wrap.innerHTML='';
+  const filtered=currentMealFilter==='all'?list:list.filter(i=>i.meal===currentMealFilter);
+  filtered.forEach(item=>{
+    wrap.insertAdjacentHTML('beforeend',`
+      <div class="food-card">
+        <div class="food-head">
+          <div class="food-name">${item.name}</div>
+          <div class="rating">⭐ ${item.score}</div>
+        </div>
+        <div class="food-tags">
+          <span class="tag">${t(item.meal)}</span>
+          <span class="tag">${item.cuisine}</span>
+          <span class="tag">${item.price}</span>
+          <span class="tag">📍 ${item.zone}</span>
+        </div>
+        <div class="food-desc">${currentLang==='ar'?item.descAr:item.descEn}</div>
+        <a class="map-btn" href="${item.map}" target="_blank">📍 ${t('openMap')}</a>
+      </div>`);
+  });
+}
+
+function buildTourist(){
+  const wrap=document.getElementById('touristGrid');
+  wrap.innerHTML='';
+  (generated.city.tourist||[]).forEach(item=>{
+    wrap.insertAdjacentHTML('beforeend',`
+      <div class="t-card">
+        <div class="t-type">${t(item[1])}</div>
+        <div class="t-name">${item[0]}</div>
+        <div class="t-desc">${currentLang==='ar'?item[3]:item[2]}</div>
+        <div style="margin-top:12px">
+          <a class="map-btn" href="https://www.google.com/maps/search/${encodeURIComponent(item[0]+' '+generated.destination)}" target="_blank">📍 ${t('openMap')}</a>
+        </div>
+      </div>`);
+  });
+}
+
+function buildEssentials(){
+  const wrap=document.getElementById('essentialsGrid');
+  const tips=generated.city.tips;
+  const keys=['transportTips','stayTips','shoppingTips','smartTips'];
+  const dataKeys={transportTips:['transportAr','transportEn'],stayTips:['stayAr','stayEn'],shoppingTips:['shoppingAr','shoppingEn'],smartTips:['smartAr','smartEn']};
+  const icons=t('tipIcons');
+  wrap.innerHTML='';
+  keys.forEach(k=>{
+    const [arKey,enKey]=dataKeys[k];
+    const lines=currentLang==='ar'?tips[arKey]:tips[enKey];
+    if(!lines) return;
+    wrap.insertAdjacentHTML('beforeend',`
+      <div class="tip-card">
+        <div class="tip-head">
+          <div class="tip-icon">${icons[k]||'📌'}</div>
+          <div class="tip-title">${t(k)}</div>
+        </div>
+        <ul>${lines.map(l=>`<li>${l}</li>`).join('')}</ul>
+      </div>`);
+  });
+}
+
+// ══ GENERATE PLAN ══
+function generatePlan(){
+  const dest = document.getElementById('destinationCity').value || 'Paris';
+  const city = cityCatalog[dest] || cityCatalog.Paris;
+  const budgetVal = parseInt(document.getElementById('budgetSelect').value) || 8000;
+  const currency = document.getElementById('currency').value;
+  const duration = document.getElementById('duration').value;
+  const locale = currentLang==='ar' ? 'ar-SA' : 'en-US';
+  const formattedBudget = budgetVal.toLocaleString(locale) + ' ' + currency;
+  generated = {destination:dest, city, budget:budgetVal, currency, duration, formattedBudget, restaurants:buildRestaurants(dest)};
+  buildStyleHighlights();
+  buildSummary(generated);
+  buildBudget(generated);
+  buildWeather(generated);
+  buildItinerary(generated);
+  buildFoodFilters();
+  buildFoodList();
+  buildTourist();
+  buildEssentials();
+}
+
+// ══ LANGUAGE ══
+function setLanguage(lang){
+  currentLang=lang;
+  document.documentElement.lang=lang;
+  document.documentElement.dir=T[lang].dir||'rtl';
+  document.body.style.fontFamily=lang==='ar'?"'Cairo','Inter',sans-serif":"'Inter','Cairo',sans-serif";
+  document.getElementById('btnAr').classList.toggle('active',lang==='ar');
+  document.getElementById('btnEn').classList.toggle('active',lang==='en');
+  // Update all text
+  const textIds=['brandSub','nlHome','nlExplore','nlTips','heroEyebrow','heroSub',
+    'sfStyle',
+    'sfDepCountry','sfDepCity','sfDesCountry','sfDesCity','sfDate','sfDays','sfBudget','sfCurrency','sfTravelers','sfPref',
+    'searchBtnText','lblAdults','lblChildren','trust1','trust2','trust3','trust4',
+    'budgetTitle','budgetSub','budgetBadge','weatherTitle','weatherSub','weatherBadge',
+    'itinTitle','itinSub','itinBadge','foodTitle','foodSub','foodBadge',
+    'touristTitle','touristSub','touristBadge','essTitle','essSub','essBadge',
+    'printBtnText','footerSub',
+    'opt_solo','opt_couple','opt_family','opt_group'];
+  textIds.forEach(id=>{
+    const el=document.getElementById(id);
+    if(!el) return;
+    el.textContent=T[lang][id]||el.textContent;
+  });
+  document.getElementById('heroH1').innerHTML=T[lang].heroH1;
+  // Update style dropdown options
+  const styleOpts = {midrange:{ar:'🎯 متوسط ومتوازن',en:'🎯 Mid-range'},relaxed:{ar:'🌿 هادئ ومريح',en:'🌿 Relaxed'},luxury:{ar:'💎 فاخر وراقي',en:'💎 Luxury'},business:{ar:'💼 بيزنس',en:'💼 Business'},culture:{ar:'🏛️ ثقافي وتاريخي',en:'🏛️ Cultural'},adventure:{ar:'⛺ مغامرة ونشاط',en:'⛺ Adventure'}};
+  const selEl = document.getElementById('travelStyleSelect');
+  if(selEl) Array.from(selEl.options).forEach(o=>{ if(styleOpts[o.value]) o.text=styleOpts[o.value][lang]||o.text; });
+  // Style description
+  const s=travelStyles[currentStyle];
+  document.getElementById('styleDescText').textContent=lang==='ar'?s.descAr:s.descEn;
+  // Rebuild dropdowns
+  populateCountryDropdowns();
+  generatePlan();
+}
+
+// ══ TRAVELERS COUNTER ══
+let travelerCounts = {adults:2, children:0};
+function changeCount(type, delta){
+  travelerCounts[type] = Math.max(0, (travelerCounts[type]||0)+delta);
+  if(type==='adults') travelerCounts.adults = Math.max(1, travelerCounts.adults);
+  document.getElementById(type+'Count').textContent = travelerCounts[type];
+}
+
+// ══ INIT ══
+const now=new Date();
+document.getElementById('travelDate').value=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+populateCountryDropdowns();
+generatePlan();
+</script>
+</body>
+</html>
